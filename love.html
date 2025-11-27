@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <style>
+        .ventana-principal-contenido {
+            height: 80vh !important; 
+            max-width: 900px !important;
+            width: 90% !important;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contenedor-interno-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        /* Scrollbar Retro */
+        .contenedor-interno-scroll::-webkit-scrollbar { width: 20px; }
+        .contenedor-interno-scroll::-webkit-scrollbar-track { background-color: #d0d0d0; border-left: 2px solid #000; }
+        .contenedor-interno-scroll::-webkit-scrollbar-thumb { background-color: #ff605c; border: 2px solid #000; box-shadow: inset -2px -2px 0px rgba(0,0,0,0.2), inset 2px 2px 0px rgba(255,255,255,0.4); }
+        .contenedor-interno-scroll::-webkit-scrollbar-thumb:hover { background-color: #ffbd44; }
+
+        .titulo-pagina-retro { font-size: 1.5em !important; margin-bottom: 20px !important; }
+        .boton-volver-pagina-contenido { font-size: 0.7em !important; padding: 12px 0 !important; }
+        
+        .control-audio-contenedor {
+            transform: scale(0.8); 
+            transform-origin: bottom right;
+            right: 20px !important;
+            bottom: 20px !important;
+        }
+
+        .imagen-love-grande {
+            width: 100%;
+            height: auto;
+            border: 2px solid #000;
+            box-shadow: 4px 4px 0px #000;
+            display: block;
+        }
+    </style>
+</head>
+<body class="pagina-contenido pagina-principal-ventana-grande">
+    
+    
+    <div class="ventana-principal-contenido">
+        
+        <div class="barra-titulo-principal">
+            <span class="circulo-principal close"></span> 
+            <span class="circulo-principal minimize"></span>
+            <span class="circulo-principal maximize"></span>
+        </div>
+        
+        <div class="contenedor-interno-scroll">
+            
+            <div class="layout-dos-columnas">
+                
+                <div class="columna-media">
+                    <div class="modulo-mensaje-media">
+                        <div class="modulo-barra-titulo">
+                           <span class="modulo-titulo">Nuestra primera foto</span>
+                        </div>
+                        <div class="modulo-area-media">
+                            <img src="assets/asd.png" alt="Nosotros" class="imagen-love-grande">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="columna-texto-grande">
+                    <div class="modulo-mensaje-texto full-height">
+                        <div class="modulo-barra-titulo">
+                            <span class="modulo-titulo"></span>
+                        </div>
+                        <div class="modulo-area-texto">
+                            <p class="texto-retro-contenido">
+                                Me gustas mucho y estoy muy enamorado de ti. Han pasado 3 años desde que nos conocimos, desde que comenzamos a hablar, mucho tiempo gustándonos, mucho tiempo amándonos, y aún lo que sigo sintiendo por ti es demasiado fuerte y grande, incluso más de lo que era antes, aunque puedas pensar lo contrario.
+                            </p>
+                            <p class="texto-retro-contenido">
+                                Ha sido todo muy difícil, en muchos momentos, ambos lo sabemos, pero a pesar de todo me sigues provocando cosas que me hacen sentir vivo, eres lo que amo, lo que más amo.
+                            </p>
+                            <p class="texto-retro-contenido">
+                                Eres tan linda, tu forma de ser me gusta mucho, toda tú, que tomes cosas mías también me agrada, me hace sentir esa cercanía que no había sentido con nadie. Eres muy hermosa, en todos los sentidos, lo sabes, y si no, te lo diré aquí y te lo seguiré diciendo por siempre, porque quiero hacerte feliz ahora y para toda la vida.
+                            </p>
+                            <p class="texto-retro-contenido">
+                                Te he escrito mil mensajes de amor, así que no voy a extenderme mucho, puse mi esfuerzo en este regalo para ti, espero que te guste.
+                            </p>
+                            <p class="texto-retro-contenido">
+                                Te amo infinito, Sofía.
+                            </p>
+                        </div>
+                    </div>
+                </div> 
+            </div> 
+        </div> 
+
+        <a href="index.html" class="boton-volver-pagina-contenido">Volver al Menú Principal</a>
+    </div> 
+
+    <audio id="musicaLovePagina" loop>
+        <source src="assets/lovemusica.mp3" type="audio/mpeg">
+        Tu navegador no soporta el audio.
+    </audio>
+
+    <div class="control-audio-contenedor" id="controlAudioLove">
+        <label for="controlVolumenLove" class="etiqueta-volumen">Volumen</label>
+        <input type="range" id="controlVolumenLove" min="0" max="1" step="0.05" value="0.5" class="control-volumen-retro">
+        
+        <button id="botonMusicaLove" class="boton-musica-control">
+            ▶ Música ON
+        </button>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audioFondo = document.getElementById('musicaLovePagina');
+            const botonMusica = document.getElementById('botonMusicaLove');
+            const controlVolumen = document.getElementById('controlVolumenLove');
+            
+            // Inicializar volumen
+            audioFondo.volume = 0.5; 
+            
+            // Control de Volumen
+            controlVolumen.addEventListener('input', function() {
+                audioFondo.volume = this.value; 
+            });
+
+            // Control de Reproducción
+            botonMusica.addEventListener('click', function() {
+                if (audioFondo.paused) {
+                    audioFondo.play()
+                        .then(() => {
+                            this.textContent = '⏸ Música OFF';
+                        })
+                        .catch(error => {
+                            console.error("Bloqueo de audio:", error);
+                            alert("Dale click de nuevo para activar la música");
+                        });
+                } else {
+                    audioFondo.pause();
+                    this.textContent = '▶ Música ON';
+                }
+            });
+            
+            window.addEventListener('beforeunload', () => {
+                 audioFondo.pause();
+            });
+        });
+    </script>
+</body>
+</html>

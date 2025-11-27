@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felices 3 años mi amor ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="decoracion dec-1">❤</div>
+    <div class="decoracion dec-2">★</div>
+    <div class="decoracion dec-3">❤</div>
+    <div class="decoracion dec-4">✦</div>
+    <div class="decoracion dec-5">★</div>
+    <div class="decoracion dec-6">❤</div>
+
+    <div class="portada">
+        <h1>Felices 3 años</h1>
+        <p>Te amo</p>
+    </div>
+
+    <div class="ventana-menu">
+        <div class="barra-titulo">
+            <span class="circulo rojo"></span>
+            <span class="circulo amarillo"></span>
+            <span class="circulo verde"></span>
+            <span class="titulo-barra-texto">System MewOs</span>
+        </div>
+        <nav class="menu-navegacion">
+            
+            <a href="the-beginning.html" class="enlace-imagen-boton menu-link">
+                <img src="assets/boton1.png" alt="Botón The beginning" class="imagen-boton">
+            </a>
+            
+            <a href="love.html" class="enlace-imagen-boton menu-link">
+                <img src="assets/boton2.png" alt="Botón Love" class="imagen-boton">
+            </a>
+            
+            <a href="us.html" class="enlace-imagen-boton menu-link">
+                <img src="assets/boton3.png" alt="Botón Us" class="imagen-boton">
+            </a>
+            
+            <a href="why.html" class="enlace-imagen-boton menu-link">
+                <img src="assets/boton4.png" alt="Botón Why" class="imagen-boton">
+            </a>
+            
+        </nav>
+    </div>
+
+    <audio id="musicaFondo" loop>
+        <source src="assets/menusound.mp3" type="audio/mpeg">
+        Tu navegador no soporta el audio del menú.
+    </audio>
+
+    <audio id="sonidoClick">
+        <source src="assets/click.mp3" type="audio/mpeg">
+        Tu navegador no soporta el sonido de clic.
+    </audio>
+
+    <div class="control-audio-contenedor">
+        <label for="controlVolumen" class="etiqueta-volumen">Volumen</label>
+        <input type="range" id="controlVolumen" min="0" max="1" step="0.05" value="0.5" class="control-volumen-retro">
+        <button id="botonMusica" class="boton-musica-control">
+            ▶ Música ON
+        </button>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audioFondo = document.getElementById('musicaFondo');
+            const sonidoClick = document.getElementById('sonidoClick');
+            const botonMusica = document.getElementById('botonMusica');
+            const controlVolumen = document.getElementById('controlVolumen');
+            const menuLinks = document.querySelectorAll('.menu-link');
+
+            // Inicializar Volumen
+            audioFondo.volume = 0.5; 
+            
+            // Control de Volumen
+            controlVolumen.addEventListener('input', function() {
+                audioFondo.volume = this.value; 
+            });
+
+            // Control de Música
+            botonMusica.addEventListener('click', function() {
+                if (audioFondo.paused) {
+                    audioFondo.play()
+                        .then(() => {
+                            this.textContent = '⏸ Música OFF';
+                        })
+                        .catch(error => {
+                            console.error("La reproducción fue bloqueada:", error);
+                            alert("Dale click de nuevo para activar el sonido.");
+                        });
+                } else {
+                    audioFondo.pause();
+                    this.textContent = '▶ Música ON';
+                }
+            });
+
+            // Sonido de Clic
+            menuLinks.forEach(link => {
+                link.addEventListener('click', function(event) {
+                    const clickSoundClone = sonidoClick.cloneNode(true); 
+                    clickSoundClone.volume = audioFondo.volume; 
+                    clickSoundClone.play().catch(error => console.error(error));
+                    audioFondo.pause();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Beginning - Nuestros primeros mensajes</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. Ajuste del tamaño de la ventana para que quepa en pantalla */
+        .ventana-principal-contenido {
+            /* Fija la altura al 80% de la pantalla para que no se salga */
+            height: 80vh !important; 
+            max-width: 900px !important;
+            width: 90% !important;
+            margin: 0 auto;
+            display: flex; /* Necesario para que el scroll funcione bien */
+            flex-direction: column;
+        }
+
+        /* 2. El contenedor interno es el que tendrá el scroll */
+        .contenedor-interno-scroll {
+            flex: 1; /* Ocupa todo el espacio restante de la ventana */
+            overflow-y: auto; /* Activa el scroll vertical */
+            padding-right: 10px; /* Espacio para que el texto no toque la barra */
+        }
+
+        /* 3. DISEÑO DE LA BARRA DE SCROLL RETRO (Webkit: Chrome, Edge, Safari) */
+        
+        /* El ancho de la barra */
+        .contenedor-interno-scroll::-webkit-scrollbar {
+            width: 20px; /* Barra ancha estilo retro */
+        }
+
+        /* El "carril" (fondo de la barra) */
+        .contenedor-interno-scroll::-webkit-scrollbar-track {
+            background-color: #d0d0d0; /* Gris claro */
+            border-left: 2px solid #000; /* Línea separadora */
+        }
+
+        /* El "pulgar" (la parte que se mueve) */
+        .contenedor-interno-scroll::-webkit-scrollbar-thumb {
+            background-color: #ff605c; /* Rojo (el mismo de tus botones) */
+            border: 2px solid #000; /* Borde negro marcado */
+            box-shadow: inset -2px -2px 0px rgba(0,0,0,0.2), inset 2px 2px 0px rgba(255,255,255,0.4); /* Efecto 3D pixelado */
+        }
+
+        /* El pulgar al pasar el mouse */
+        .contenedor-interno-scroll::-webkit-scrollbar-thumb:hover {
+            background-color: #ffbd44; /* Cambia a amarillo */
+        }
+
+        /* Ajustes menores de fuente para que se vea limpio */
+        .titulo-pagina-retro {
+            font-size: 1.5em !important; 
+            margin-bottom: 20px !important;
+        }
+        
+        /* Ajuste para que el botón de volver no se coma espacio del scroll */
+        .boton-volver-pagina-contenido {
+            flex-shrink: 0; /* Evita que el botón se aplaste */
+        }
+
+        /* Ajuste de controles de audio */
+        .control-audio-contenedor {
+            transform: scale(0.8); 
+            transform-origin: bottom right;
+            right: 20px !important;
+            bottom: 20px !important;
+        }
+    </style>
+</head>
+<body class="pagina-contenido pagina-principal-ventana-grande">
+    
+    <h1 class="titulo-pagina-retro">Nuestros primeros mensajes</h1>
+    
+    <div class="ventana-principal-contenido">
+        
+        <div class="barra-titulo-principal">
+            <span class="circulo-principal close"></span> 
+            <span class="circulo-principal minimize"></span>
+            <span class="circulo-principal maximize"></span>
+        </div>
+        
+        <div class="contenedor-interno-scroll">
+            
+            <div class="layout-dos-columnas">
+                
+                <div class="columna-media">
+                    
+                    <div class="modulo-mensaje-media">
+                        <div class="modulo-barra-titulo">
+                           </div>
+                        <div class="modulo-area-media">
+                            <img src="assets/imagen1.png" alt="Primer mensaje" class="media-contenido">
+                        </div>
+                    </div>
+
+                    <div class="modulo-mensaje-media">
+                        <div class="modulo-barra-titulo">
+                           </div>
+                        <div class="modulo-area-media">
+                            <img src="assets/imagen2.png" alt="Segundo mensaje" class="media-contenido">
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="columna-texto-grande">
+                    <div class="modulo-mensaje-texto full-height">
+                        <div class="modulo-barra-titulo">
+                            <span class="modulo-titulo"> El inicio</span>
+                        </div>
+                        <div class="modulo-area-texto">
+                            <p class="texto-retro-contenido">
+                                Estos fueron nuestros primeros mensajes y la razón del porque sigo guardando los chats antiguos, me gusta ver a veces como eramos al comienzo, es nostálgico y bonito. 
+                            </p>
+                            <p class="texto-retro-contenido">
+                                Estaba muy pendiente de cuando me hablabas, realmente me interesaste muy rápido, estaba feliz de que me hablaras, y estaba sintiendo algo totalmente nuevo.
+                            </p>
+                            <p class="texto-retro-contenido">
+                                Siempre los voy a recordar con cariño como el comienzo de estos 3 largos años. Te amo muchísimo y espero que sigamos creando recuerdos así de bonitos por mucho tiempo más.
+                            </p>
+                        </div>
+                    </div>
+                </div> 
+            </div> 
+        </div> 
+
+        <a href="index.html" class="boton-volver-pagina-contenido">Volver al Menú Principal</a>
+    </div> 
+
+    <audio id="musicaFondoPagina" loop>
+        <source src="assets/iniciomusica.mp3" type="audio/mpeg">
+        Tu navegador no soporta el audio.
+    </audio>
+
+    <div class="control-audio-contenedor" id="controlAudioPagina">
+        <label for="controlVolumenPagina" class="etiqueta-volumen">Volumen</label>
+        <input type="range" id="controlVolumenPagina" min="0" max="1" step="0.05" value="0.5" class="control-volumen-retro">
+        
+        <button id="botonMusicaPagina" class="boton-musica-control">
+            ▶ Música ON
+        </button>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audioFondo = document.getElementById('musicaFondoPagina');
+            const botonMusica = document.getElementById('botonMusicaPagina');
+            const controlVolumen = document.getElementById('controlVolumenPagina');
+            
+            // Inicializar volumen
+            audioFondo.volume = 0.5; 
+            
+            // Control de Volumen
+            controlVolumen.addEventListener('input', function() {
+                audioFondo.volume = this.value; 
+            });
+
+            // Control de Reproducción
+            botonMusica.addEventListener('click', function() {
+                if (audioFondo.paused) {
+                    audioFondo.play()
+                        .then(() => {
+                            this.textContent = '⏸ Música OFF';
+                        })
+                        .catch(error => {
+                            console.error("La reproducción fue bloqueada:", error);
+                            alert("Dale click de nuevo para activar la música");
+                        });
+                } else {
+                    audioFondo.pause();
+                    this.textContent = '▶ Música ON';
+                }
+            });
+            
+            window.addEventListener('beforeunload', () => {
+                 audioFondo.pause();
+            });
+        });
+    </script>
+</body>
+</html>

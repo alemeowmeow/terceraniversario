@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Us - Nosotros</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- AJUSTES DE VENTANA Y SCROLL --- */
+        .ventana-principal-contenido {
+            height: 80vh !important; 
+            max-width: 900px !important;
+            width: 90% !important;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contenedor-interno-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        /* Scrollbar Retro */
+        .contenedor-interno-scroll::-webkit-scrollbar { width: 20px; }
+        .contenedor-interno-scroll::-webkit-scrollbar-track { background-color: #d0d0d0; border-left: 2px solid #000; }
+        .contenedor-interno-scroll::-webkit-scrollbar-thumb { background-color: #ff605c; border: 2px solid #000; box-shadow: inset -2px -2px 0px rgba(0,0,0,0.2), inset 2px 2px 0px rgba(255,255,255,0.4); }
+        .contenedor-interno-scroll::-webkit-scrollbar-thumb:hover { background-color: #ffbd44; }
+
+        .titulo-pagina-retro { font-size: 1.5em !important; margin-bottom: 20px !important; }
+        .boton-volver-pagina-contenido { font-size: 0.7em !important; padding: 12px 0 !important; }
+        
+        .control-audio-contenedor {
+            transform: scale(0.8); 
+            transform-origin: bottom right;
+            right: 20px !important;
+            bottom: 20px !important;
+        }
+
+        /* --- ESTILOS DEL COLLAGE (6 IMÁGENES) --- */
+        .collage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding: 10px;
+            grid-auto-rows: 200px;
+        }
+
+        .foto-marco {
+            background-color: #fff;
+            padding: 8px; 
+            border: 2px solid #000;
+            box-shadow: 4px 4px 0px #000;
+            transition: transform 0.2s;
+            overflow: hidden;
+        }
+
+        .foto-marco:hover {
+            transform: scale(1.02); 
+            z-index: 10;
+        }
+
+        /* --- CLASES DE TAMAÑO --- */
+        .wide { grid-column: span 2; }
+        .tall { grid-row: span 2; }
+
+        @media (max-width: 600px) {
+            .collage-grid { 
+                grid-template-columns: 1fr; 
+                grid-auto-rows: auto; 
+            }
+            .wide, .tall { grid-column: span 1; grid-row: span 1; }
+            .foto-collage { height: auto; max-height: 300px; }
+        }
+    </style>
+</head>
+<body class="pagina-contenido pagina-principal-ventana-grande">
+    
+    <h1 class="titulo-pagina-retro">Nosotros</h1>
+    
+    <div class="ventana-principal-contenido">
+        
+        <div class="barra-titulo-principal">
+            <span class="circulo-principal close"></span> 
+            <span class="circulo-principal minimize"></span>
+            <span class="circulo-principal maximize"></span>
+        </div>
+        
+        <div class="contenedor-interno-scroll">
+            
+            <div class="collage-grid">
+                
+                <div class="foto-marco tall">
+                    <img src="assets/amor1.jpg" alt="Amor 1" class="foto-collage clickable-image">
+                </div>
+
+                <div class="foto-marco wide">
+                    <img src="assets/amor2.png" alt="Amor 2" class="foto-collage clickable-image">
+                </div>
+
+                <div class="foto-marco">
+                    <img src="assets/amor3.png" alt="Amor 3" class="foto-collage clickable-image">
+                </div>
+
+                <div class="foto-marco">
+                    <img src="assets/amor4.jpg" alt="Amor 4" class="foto-collage clickable-image">
+                </div>
+
+                <div class="foto-marco wide">
+                    <img src="assets/amor5.jpg" alt="Amor 5" class="foto-collage clickable-image">
+                </div>
+
+                <div class="foto-marco">
+                    <img src="assets/amor6.jpg" alt="Amor 6" class="foto-collage clickable-image">
+                </div>
+
+            </div> </div> 
+
+        <a href="index.html" class="boton-volver-pagina-contenido">Volver al Menú Principal</a>
+    </div> 
+
+    <div id="imageModal" class="modal-overlay-retro">
+        <div class="ventana-modal-imagen">
+            <div class="barra-titulo-modal">
+                <span class="circulo-cerrar-modal" id="closeModalBtn"></span> 
+                <span class="circulo amarillo"></span>
+                <span class="circulo verde"></span>
+                <span class="titulo-modal-texto"></span>
+            </div>
+            <div class="contenido-imagen-full">
+                <img id="fullImageDisplay" src="" class="imagen-full-screen">
+            </div>
+        </div>
+    </div>
+    <audio id="musicaUsPagina" loop preload="auto">
+        <source src="assets/usmusica.mp3">
+    </audio>
+
+    <div class="control-audio-contenedor" id="controlAudioUs">
+        <label for="controlVolumenUs" class="etiqueta-volumen">Volumen</label>
+        <input type="range" id="controlVolumenUs" min="0" max="1" step="0.05" value="0.5" class="control-volumen-retro">
+        
+        <button id="botonMusicaUs" class="boton-musica-control">
+            ▶ Música ON
+        </button>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- LÓGICA DEL MODAL DE IMAGEN (NUEVO) ---
+            const modal = document.getElementById('imageModal');
+            const fullImage = document.getElementById('fullImageDisplay');
+            const closeBtn = document.getElementById('closeModalBtn');
+            const thumbnails = document.querySelectorAll('.clickable-image');
+
+            // Al hacer clic en una miniatura
+            thumbnails.forEach(thumb => {
+                thumb.addEventListener('click', function() {
+                    // Usar la misma fuente que la imagen clickeada
+                    fullImage.src = this.src; 
+                    // Mostrar el modal (cambiar display de none a flex)
+                    modal.style.display = 'flex'; 
+                });
+            });
+
+            // Al hacer clic en el botón rojo de cerrar
+            closeBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+
+            // Al hacer clic fuera de la ventana (en el fondo oscuro)
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+
+
+            // --- LÓGICA DE AUDIO (EXISTENTE) ---
+            const audioFondo = document.getElementById('musicaUsPagina');
+            const botonMusica = document.getElementById('botonMusicaUs');
+            const controlVolumen = document.getElementById('controlVolumenUs');
+            
+            if(audioFondo) {
+                audioFondo.addEventListener('error', function(e) {
+                    console.error("Error audio:", e);
+                    alert("Falta el archivo 'assets/usmusica.mp3'");
+                });
+            }
+
+            audioFondo.volume = 0.5; 
+            
+            controlVolumen.addEventListener('input', function() {
+                audioFondo.volume = this.value; 
+            });
+
+            botonMusica.addEventListener('click', function() {
+                if (audioFondo.paused) {
+                    var promesa = audioFondo.play();
+                    if (promesa !== undefined) {
+                        promesa.then(_ => {
+                            botonMusica.textContent = '⏸ Música OFF';
+                        }).catch(error => {
+                            console.error(error);
+                            alert("Dale click de nuevo para reproducir");
+                        });
+                    }
+                } else {
+                    audioFondo.pause();
+                    botonMusica.textContent = '▶ Música ON';
+                }
+            });
+            
+            window.addEventListener('beforeunload', () => {
+                 audioFondo.pause();
+            });
+        });
+    </script>
+</body>
+</html>

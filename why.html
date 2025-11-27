@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - Ale</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- SCROLLBAR RETRO GLOBAL --- */
+        ::-webkit-scrollbar {
+            width: 15px;
+            height: 15px;
+        }
+        ::-webkit-scrollbar-track {
+            background-color: #e1bee7; 
+            border-left: 2px solid #4a148c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #ab47bc;
+            border: 2px solid #4a148c;
+            box-shadow: inset 2px 2px 0px rgba(255,255,255,0.4), inset -2px -2px 0px rgba(0,0,0,0.2);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: #ba68c8;
+        }
+
+        body.pagina-contenido {
+            overflow-y: auto;
+            height: auto;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        /* --- ESTILOS ESPECÍFICOS --- */
+        .pagina-chat-fondo {
+            background-color: #FFC0CB; 
+            background-image: none; 
+        }
+
+        .titulo-pagina-retro {
+            font-size: 2em; 
+            margin: 30px 0 20px 0;
+            text-shadow: 3px 3px 0px #9c27b0; 
+            color: #fff;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* Contenedor principal del chat */
+        .ventana-jine {
+            background-color: #fff;
+            border: 4px solid #9575cd;
+            border-radius: 10px;
+            box-shadow: 10px 10px 0px rgba(149, 117, 205, 0.4);
+            font-family: 'Press Start 2P', cursive;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            max-width: 650px;
+            width: 95%;
+            height: 75vh;
+            margin: 0 auto;
+            position: relative;
+            cursor: pointer; /* Indica que se puede hacer clic para saltar */
+        }
+
+        /* Área de Chat */
+        .jine-chat-history {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            background-image: url('assets/fondito.png'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #fffbfd; 
+        }
+        .jine-chat-history::-webkit-scrollbar { width: 10px; }
+
+        /* Área de Input */
+        .jine-input-area {
+            background-color: #f3e5f5; 
+            padding: 15px;
+            border-top: 4px solid #d1c4e9;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            min-height: 80px;
+            align-items: center;
+            cursor: default;
+        }
+
+        /* --- CAJÓN DE STICKERS --- */
+        .sticker-drawer {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 10px;
+            max-height: 180px;
+            overflow-y: auto; 
+            padding: 15px;
+            background-color: #9575cd; 
+            border-top: 4px solid #7e57c2;
+        }
+
+        /* Estilos generales del chat */
+        .jine-header {
+            background-color: #9575cd; color: white; padding: 12px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 4px solid #7e57c2;
+        }
+        .jine-header-icon { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; vertical-align: middle; }
+        .jine-title { font-size: 0.9em; letter-spacing: 1px; text-shadow: 1px 1px 0px rgba(0,0,0,0.2); }
+        .jine-controls { display: flex; gap: 5px; }
+        .jine-btn { cursor: pointer; font-size: 0.8em; }
+        
+        .jine-row { display: flex; align-items: flex-end; gap: 12px; width: 100%; }
+        .row-left { justify-content: flex-start; }
+        .row-right { justify-content: flex-end; }
+        
+        .jine-avatar {
+            width: 42px; height: 42px; border-radius: 8px;
+            border: 2px solid #9575cd; background-color: #fff; object-fit: cover;
+        }
+        
+        .jine-bubble {
+            max-width: 75%; padding: 14px 18px; font-size: 0.65em;
+            line-height: 1.6; position: relative; box-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+            word-wrap: break-word; color: #444;
+        }
+        .bubble-boyfriend { background-color: #e3f2fd; border: 2px solid #bbdefb; border-radius: 15px 15px 15px 0px; }
+        .bubble-girlfriend { background-color: #e8f5e9; border: 2px solid #c8e6c9; border-radius: 15px 15px 0px 15px; text-align: left; }
+        
+        /* --- STICKER EN EL CHAT (SIN MARCO) --- */
+        .sticker-en-chat {
+            max-width: 110px; 
+            border: none !important; 
+            background-color: transparent !important;
+            box-shadow: none !important; 
+            filter: drop-shadow(2px 2px 0px rgba(0,0,0,0.2)); /* Sombra suave solo a la silueta */
+            animation: popIn 0.3s ease-out;
+        }
+        @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        
+        .jine-option-btn {
+            font-family: 'Press Start 2P', cursive; background-color: #f48fb1;
+            border: 3px solid #fff; color: white; padding: 12px 20px;
+            font-size: 0.6em; cursor: pointer; box-shadow: 4px 4px 0px #ce93d8;
+            border-radius: 20px; transition: transform 0.1s;
+            text-shadow: 1px 1px 0px rgba(0,0,0,0.2);
+        }
+        .jine-option-btn:hover { transform: translateY(-2px); background-color: #f06292; }
+        .jine-option-btn:active { transform: translateY(2px); box-shadow: none; }
+        
+        /* --- BOTÓN DE STICKER EN EL PANEL (LIMPIO) --- */
+        .sticker-btn {
+            width: 70px; 
+            height: 70px; 
+            object-fit: contain;
+            /* FORZAMOS TRANSPARENCIA TOTAL */
+            background-color: transparent !important; 
+            border: none !important; 
+            border-radius: 0 !important; 
+            padding: 0 !important; 
+            cursor: pointer;
+            transition: transform 0.1s; 
+            box-shadow: none !important;
+            filter: none !important;
+        }
+        .sticker-btn:hover { 
+            transform: scale(1.1); /* Solo zoom */
+            z-index: 10; 
+            background-color: transparent !important;
+            filter: none !important; /* Aseguramos que no haya brillo */
+            box-shadow: none !important;
+        }
+        .sticker-btn:active { transform: scale(0.9); }
+
+        .control-audio-contenedor { transform: scale(0.7); right: 10px !important; bottom: 10px !important; }
+        .boton-volver-container { margin-top: 20px; margin-bottom: 40px; text-align: center; }
+    </style>
+</head>
+<body class="pagina-contenido pagina-chat-fondo">
+
+    <h1 class="titulo-pagina-retro">Chat</h1>
+
+    <div class="ventana-jine" id="zonaClickSkip">
+        
+        <div class="jine-header">
+            <div class="jine-title">
+                <img src="assets/yoicono.jpg" class="jine-header-icon"> 
+                <span style="margin-left: 5px;">Ale</span>
+            </div>
+            <div class="jine-controls">
+                <span class="jine-btn">_</span>
+                <span class="jine-btn">□</span>
+                <span class="jine-btn">×</span>
+            </div>
+        </div>
+
+        <div class="jine-chat-history" id="chatHistory">
+            </div>
+
+        <div class="jine-input-area" id="inputArea">
+            </div>
+
+    </div>
+
+    <div class="boton-volver-container">
+        <a href="index.html" class="boton-volver-pagina-contenido">Volver al Menú Principal</a>
+    </div>
+
+    <audio id="musicaWhy" loop preload="auto">
+        <source src="assets/whymusica.mp3">
+    </audio>
+
+    <div class="control-audio-contenedor" id="controlAudioWhy">
+        <label for="controlVolumenWhy" class="etiqueta-volumen">Volumen</label>
+        <input type="range" id="controlVolumenWhy" min="0" max="1" step="0.05" value="0.5" class="control-volumen-retro">
+        <button id="botonMusicaWhy" class="boton-musica-control">▶ Música ON</button>
+    </div>
+
+    <script>
+        // --- VARIABLES GLOBALES PARA EL SKIP ---
+        let activeTimeout = null;
+        let pendingAction = null; 
+
+        // --- FUNCIÓN HELPER PARA GESTIONAR RETRASOS ---
+        function setChatDelay(callback, ms) {
+            if (activeTimeout) clearTimeout(activeTimeout);
+            
+            pendingAction = () => {
+                callback();
+                activeTimeout = null;
+                pendingAction = null;
+            };
+
+            activeTimeout = setTimeout(pendingAction, ms);
+        }
+
+        // --- EVENT LISTENER PARA SALTAR (SKIP) ---
+        document.getElementById('zonaClickSkip').addEventListener('click', (e) => {
+            // Evitamos el skip si se clickea un botón o sticker
+            if (e.target.closest('button') || e.target.closest('.sticker-btn')) return;
+
+            if (activeTimeout && pendingAction) {
+                clearTimeout(activeTimeout); 
+                pendingAction(); 
+            }
+        });
+
+        // --- CONFIGURACIÓN DEL DIÁLOGO ---
+        const conversationFlow = {
+            step1: {
+                text: "hola amor, tengo que decirte algo importante",
+                delay: 1000,
+                options: [
+                    { label: "que pasu :()", next: 'step2' },
+                    { label: "que hice, es algo malo?", next: 'step2_b' }
+                ]
+            },
+            step2: {
+                text: "no nada malo, solo estaba pensando en pq estoy tan enamorado de ti",
+                delay: 1500,
+                options: [
+                    { label: "y por que ? :3", next: 'step3' }
+                ]
+            },
+            step2_b: {
+                text: "nou, es algo bueno, estaba pensando en pq te amo tanto",
+                delay: 1500,
+                options: [
+                    { label: "pesao me asuste a ver dime pq me amas tanto", next: 'step3' }
+                ]
+            },
+            step3: {
+                text: "es por como eres conmigo me das una felicidad muy grande y tu forma de ser me encanta meowww",
+                delay: 2000,
+                options: [
+                    { label: "te amo mucho", next: 'step4' },
+                    { label: "tu tambien me haces feliz", next: 'step4' }
+                ]
+            },
+            step4: {
+                text: "quiza no lo digo seguido, pero queria recordartelo miau",
+                delay: 2000,
+                options: [
+                    { label: "me encantas precioso", next: 'step5' }
+                ]
+            },
+            step5: {
+                text: "gracias por estos 3 años mi sofi, te amo infinito :3",
+                delay: 1500,
+                options: [
+                    { label: "te amu mucho mas mi chanchito", action: 'startStickers' } 
+                ]
+            }
+        };
+
+        // --- LÓGICA ---
+        const chatHistory = document.getElementById('chatHistory');
+        const inputArea = document.getElementById('inputArea');
+        const myIcon = 'assets/yoicono.jpg'; 
+        const totalStickers = 8; 
+
+        document.addEventListener('DOMContentLoaded', () => {
+            handleStep('step1');
+            initAudio();
+        });
+
+        function handleStep(stepId) {
+            const step = conversationFlow[stepId];
+            if (!step) return;
+
+            setChatDelay(() => {
+                addMessage(step.text, 'boyfriend', 'text');
+                showOptions(step.options);
+            }, step.delay);
+        }
+
+        function addMessage(content, sender, type = 'text') {
+            const row = document.createElement('div');
+            row.className = `jine-row ${sender === 'boyfriend' ? 'row-left' : 'row-right'}`;
+            
+            let innerContent = '';
+            if (type === 'text') {
+                innerContent = `<div class="jine-bubble bubble-${sender}">${content}</div>`;
+            } else if (type === 'sticker') {
+                innerContent = `<img src="${content}" class="sticker-en-chat">`;
+            }
+
+            if (sender === 'boyfriend') {
+                row.innerHTML = `<img src="${myIcon}" class="jine-avatar">${innerContent}`;
+            } else {
+                row.innerHTML = innerContent;
+            }
+            
+            chatHistory.appendChild(row);
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+        }
+
+        function showOptions(options) {
+            inputArea.innerHTML = ''; 
+            inputArea.className = 'jine-input-area';
+
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'jine-option-btn';
+                btn.innerText = opt.label;
+                btn.onclick = () => {
+                    addMessage(opt.label, 'girlfriend', 'text');
+                    inputArea.innerHTML = '';
+                    
+                    if (opt.next) {
+                        handleStep(opt.next);
+                    } else if (opt.action === 'startStickers') {
+                        setChatDelay(() => {
+                            renderStickerKeyboard();
+                        }, 500);
+                    }
+                };
+                inputArea.appendChild(btn);
+            });
+        }
+
+        // --- MODO STICKERS ---
+        function renderStickerKeyboard() {
+            inputArea.innerHTML = '';
+            inputArea.className = 'jine-input-area sticker-drawer'; 
+
+            for (let i = 1; i <= totalStickers; i++) {
+                const imgBtn = document.createElement('img');
+                imgBtn.src = `assets/sticker${i}.png`;
+                imgBtn.className = 'sticker-btn';
+                imgBtn.onclick = () => {
+                    addMessage(`assets/sticker${i}.png`, 'girlfriend', 'sticker');
+                    
+                    const randomDelay = 1000 + Math.random() * 1000;
+                    setChatDelay(() => {
+                        const randomNum = Math.floor(Math.random() * totalStickers) + 1;
+                        addMessage(`assets/sticker${randomNum}.png`, 'boyfriend', 'sticker');
+                    }, randomDelay);
+                };
+                inputArea.appendChild(imgBtn);
+            }
+        }
+
+        function initAudio() {
+            const audioFondo = document.getElementById('musicaWhy');
+            const botonMusica = document.getElementById('botonMusicaWhy');
+            const controlVolumen = document.getElementById('controlVolumenWhy');
+            
+            if(audioFondo) {
+                audioFondo.volume = 0.5;
+                controlVolumen.addEventListener('input', function() { audioFondo.volume = this.value; });
+                botonMusica.addEventListener('click', function() {
+                    if (audioFondo.paused) {
+                        audioFondo.play().then(() => { botonMusica.textContent = '⏸ Música OFF'; })
+                        .catch(e => alert("Click de nuevo"));
+                    } else {
+                        audioFondo.pause();
+                        botonMusica.textContent = '▶ Música ON';
+                    }
+                });
+            }
+            window.addEventListener('beforeunload', () => { audioFondo.pause(); });
+        }
+    </script>
+</body>
+</html>
